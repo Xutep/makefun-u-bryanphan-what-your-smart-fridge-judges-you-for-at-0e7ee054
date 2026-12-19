@@ -9,8 +9,12 @@ LINE = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    try:
+        os.makedirs("/output", exist_ok=True)
+        target = "/output/entry.txt"
+    except OSError:
+        target = "entry.txt"
+    with open(target, "w", encoding="utf-8") as handle:
         handle.write(LINE)
 
 
